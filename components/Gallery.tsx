@@ -6,25 +6,33 @@ type GalleryItem = {
   wide?: boolean;
 };
 
+// The two `wide` slots span 2 columns, so they hold landscape shots; the
+// single-column slots are near-square and suit portrait photos.
 const IMAGES: GalleryItem[] = [
   {
-    src: "/images/tncc-juniors-batsmen2.jpeg",
-    alt: "Tarneit North junior batsmen walking out to the middle",
+    src: "/images/tncc-seniors1.jpg",
+    alt: "Tarneit North senior squad lined up at the ground",
     wide: true,
   },
-  { src: "/images/tncc-juniors2.jpeg", alt: "Junior team celebrating a wicket" },
   {
     src: "/images/tncc-juniors-batsmen1.jpeg",
-    alt: "Junior batsman driving through the covers",
+    alt: "Two Tarneit North junior batsmen padded up and ready to bat",
+  },
+  {
+    src: "/images/tncc-juniors-batsmen2.jpeg",
+    alt: "Junior batsmen touching gloves between overs",
   },
   {
     src: "/images/tncc-blast-coaching2.jpg",
-    alt: "Cricket Blast coach running a drill with young players",
+    alt: "Cricket Blast coach batting off a tee with young players",
   },
-  { src: "/images/tncc-juniors3.jpeg", alt: "Juniors in a training huddle" },
   {
-    src: "/images/tncc-seniors1.jpg",
-    alt: "Tarneit North senior side out on the field",
+    src: "/images/tncc-juniors2.jpeg",
+    alt: "Tarneit North junior team with their coach after a match",
+  },
+  {
+    src: "/images/tncc-juniors3.jpeg",
+    alt: "Tarneit North juniors in club tracksuits on the synthetic wicket",
     wide: true,
   },
 ];

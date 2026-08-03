@@ -15,7 +15,7 @@ npm start        # serve the production build
 
 ## Sections
 
-`#home` → `#programs` → `#about` → `#gallery` → `#juniors` → `#schedule` → `#news` → `#join` → `#sponsors` → `#contact` (footer)
+`#home` → `#programs` → `#about` → `#gallery` → `#juniors` → `#schedule` → `#fees` → `#news` → `#join` → `#sponsors` → `#contact` (footer)
 
 ## Brand
 
@@ -33,34 +33,40 @@ Fonts are loaded with `next/font/google`: **Bebas Neue** for headings (`font-dis
 
 Everything in `public/images/` is a generated navy/gold placeholder, not a real photo. Replace each file **with the same filename** and the site picks it up with no code changes:
 
-| File | Used by | Suggested shot | Suggested size |
+| File | Used by | Photo it expects | Orientation |
 | --- | --- | --- | --- |
-| `tncc-seniors3.jpeg` | Hero background, News card 1, OG image | Wide seniors team photo, sunny day | 2000×1125 |
-| `tncc-blast-coaching.jpg` | Programs card 1, News card 3 | Coach with 5–8 year olds | 1200×800 |
-| `tncc-juniors1.jpg` | Programs card 2 | Junior team on the ground | 1200×800 |
-| `tncc-girls.jpg` | Programs card 3, News card 2 | Girls program | 1200×800 |
-| `tncc-seniors2.jpeg` | Programs card 4 | Seniors mid-match | 1200×800 |
-| `tncc-seniors4.jpeg` | About section | Club community shot (portrait-ish) | 1200×1000 |
-| `tncc-juniors-batsmen2.jpeg` | Gallery (wide) | Junior batsmen walking out | 1600×800 |
-| `tncc-juniors2.jpeg` | Gallery | Juniors celebrating | 1200×800 |
-| `tncc-juniors-batsmen1.jpeg` | Gallery | Junior batsman driving | 1200×800 |
-| `tncc-blast-coaching2.jpg` | Gallery | Blast drill | 1200×800 |
-| `tncc-juniors3.jpeg` | Gallery + Junior spotlight | Junior training | 1400×900 |
-| `tncc-seniors1.jpg` | Gallery (wide) | Seniors in the field | 1600×800 |
+| `tncc-seniors3.jpeg` | **Hero background**, News card 1, OG image | Senior squad, bright blue sky, wide-brim hats | Wide landscape |
+| `tncc-seniors4.jpeg` | About section | Senior team in jackets, sunny, thumbs up | Landscape |
+| `tncc-seniors2.jpeg` | Programs card 4 (Senior) | Senior team, overcast, trees behind | Landscape |
+| `tncc-seniors1.jpg` | Gallery (wide, 2-col) | Senior team panorama | Very wide landscape |
+| `tncc-juniors1.jpg` | Programs card 2 (Junior) | Junior team, blue/yellow kit, coach kneeling with pink ball | Landscape |
+| `tncc-juniors2.jpeg` | Gallery (1-col) | Junior team, navy polo kit, coach standing behind | Landscape |
+| `tncc-juniors3.jpeg` | Junior spotlight + Gallery (wide, 2-col) | Older juniors in club tracksuits on the synthetic | Landscape |
+| `tncc-juniors-batsmen1.jpeg` | Gallery (1-col) | Two junior batsmen padded up, one thumbs up | Portrait |
+| `tncc-juniors-batsmen2.jpeg` | Gallery (1-col) | Junior batsmen touching gloves mid-pitch | Portrait |
+| `tncc-girls.jpg` | Programs card 3 (Girls), News card 2 | Two girls in navy kit with bats and helmets | Landscape |
+| `tncc-blast-coaching.jpg` | Programs card 1 (Blast), News card 3 | Cricket Blast huddle, coach in navy hat | Landscape |
+| `tncc-blast-coaching2.jpg` | Gallery (1-col) | Coach batting off a tee with Blast kids | Portrait |
 
-Update the `alt` text alongside the swap — it lives in `app/page.tsx` (programs, news, about, juniors) and `components/Gallery.tsx`.
+The gallery's two `wide` slots span 2 columns and take landscape shots; the single-column slots are near-square and suit portrait photos. If you move a photo between slots, check `wide` in `components/Gallery.tsx`.
+
+The `alt` text lives in `app/page.tsx` (programs, news, about, juniors) and `components/Gallery.tsx` — update it alongside any swap.
 
 ## Contact form (Formspree)
 
-`components/JoinForm.tsx` posts to:
+`components/JoinForm.tsx` posts to the club's live endpoint:
 
 ```
-https://formspree.io/f/YOUR_FORM_ID
+https://formspree.io/f/xkoddvnb
 ```
 
-Replace `YOUR_FORM_ID` with the ID from your Formspree dashboard (Formspree → New Form → copy the endpoint). No API key or environment variable is required for the basic HTML form integration — the form ID is a public endpoint.
+No API key or environment variable is required — the form ID is a public endpoint. Submissions land in the Formspree dashboard for that form.
 
 If you would rather keep the ID out of source, see "Environment variables" below.
+
+## Season data
+
+Fees, age groups, and season dates in `components/Fees.tsx` come from the club's PlayHQ registration pages for Summer 2026/27 (1 Oct 2026 – 31 Mar 2027). Re-check them against PlayHQ each season and update that one file.
 
 ## Environment variables
 
@@ -86,8 +92,11 @@ Or connect the GitHub repo at [vercel.com/new](https://vercel.com/new) — Verce
 
 ## Before going live
 
-- [ ] Replace all 12 images in `public/images/`
-- [ ] Replace `YOUR_FORM_ID` in `components/JoinForm.tsx`
+- [ ] Replace all 12 images in `public/images/` (still placeholders)
+- [x] Formspree endpoint wired up
+- [x] Fees, age groups, and season dates from PlayHQ
+- [ ] Add senior training night/time to `SCHEDULE` in `app/page.tsx`
+- [ ] Point "Register Now" at the PlayHQ registration URLs (currently scrolls to the interest form)
 - [ ] Update phone, email, and social links in `components/Footer.tsx`
 - [ ] Confirm the stats in `components/Hero.tsx` (members / teams / premierships / years)
 - [ ] Set the real domain in `metadataBase` in `app/layout.tsx`

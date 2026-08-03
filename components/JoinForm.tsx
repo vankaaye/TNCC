@@ -32,7 +32,7 @@ export default function JoinForm() {
       </p>
 
       <form
-        action="https://formspree.io/f/YOUR_FORM_ID"
+        action="https://formspree.io/f/xkoddvnb"
         method="POST"
         className="mt-7 space-y-5"
       >

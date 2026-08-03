@@ -7,6 +7,7 @@ const NAV_LINKS = [
   { label: "Programs", href: "#programs" },
   { label: "About", href: "#about" },
   { label: "Gallery", href: "#gallery" },
+  { label: "Fees", href: "#fees" },
   { label: "Schedule", href: "#schedule" },
   { label: "News", href: "#news" },
   { label: "Contact", href: "#contact" },

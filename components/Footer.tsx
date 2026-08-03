@@ -12,6 +12,7 @@ const PROGRAM_LINKS = [
 const CLUB_LINKS = [
   { label: "About Us", href: "#about" },
   { label: "Gallery", href: "#gallery" },
+  { label: "Fees & Registration", href: "#fees" },
   { label: "Schedule", href: "#schedule" },
   { label: "News", href: "#news" },
   { label: "Register", href: "#join" },

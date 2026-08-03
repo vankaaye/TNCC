@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import Fees from "@/components/Fees";
 import Footer from "@/components/Footer";
 import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
@@ -22,9 +23,9 @@ const PROGRAMS: Program[] = [
   {
     image: "/images/tncc-juniors1.jpg",
     alt: "Tarneit North junior team on the ground",
-    tag: "Ages 9–17",
+    tag: "U8 – U18",
     title: "Junior Cricket",
-    body: "Weekend matches, structured training, and qualified coaches. Our junior program develops real cricket skills in a supportive environment where kids grow in confidence and compete with pride.",
+    body: "Weekend matches in the WRJCA competitions, Thursday night training, and qualified coaches. Our junior program develops real cricket skills in a supportive environment where kids grow in confidence and compete with pride.",
   },
   {
     image: "/images/tncc-girls.jpg",
@@ -38,7 +39,7 @@ const PROGRAMS: Program[] = [
     alt: "Tarneit North senior players during a match",
     tag: "18+",
     title: "Senior Cricket",
-    body: "Compete in Saturday and midweek competitions across multiple grades. Whether you're a gun batsman or a weekend warrior, we have a place and a premiership to chase.",
+    body: "Compete in synthetic and turf competitions across Saturday and Sunday. Whether you're a gun batsman or a weekend warrior, we have a place and a premiership to chase.",
   },
 ];
 
@@ -52,17 +53,17 @@ const ABOUT_POINTS = [
 ];
 
 const JUNIOR_POINTS = [
-  "Age-group teams from Under 10 to Under 17",
+  "Age-group teams from Under 8 to Under 18 in the WRJCA competitions",
   "Professional coaching drills and match practice",
   "Junior selection into representative cricket pathways",
   "A fun, safe, and inclusive environment every session",
 ];
 
 const SCHEDULE: ScheduleSlot[] = [
-  { day: "Tuesday", time: "6:00 PM", type: "Senior Training" },
-  { day: "Thursday", time: "6:00 PM", type: "Senior Training" },
-  { day: "Saturday", time: "from 8 AM", type: "Match Days" },
-  { day: "Sunday", time: "9:00 AM", type: "Junior Training" },
+  { day: "Thursday", time: "6:00 PM", type: "Junior Training" },
+  { day: "Saturday", time: "Match Day", type: "Seniors & Juniors" },
+  { day: "Sunday", time: "Match Day", type: "Senior Competition" },
+  { day: "Season", time: "Oct – Mar", type: "2026/27 Summer" },
 ];
 
 const NEWS: NewsItem[] = [
@@ -71,7 +72,7 @@ const NEWS: NewsItem[] = [
     alt: "Tarneit North senior squad ahead of the new season",
     badge: "Season Update",
     title: "2026/27 Season Registrations Now Open",
-    body: "Senior and junior registrations are open. Spots across all grades are filling fast — lock yours in early to avoid missing out.",
+    body: "Senior and junior registrations are open for the summer season, 1 October 2026 to 31 March 2027. Saturday afternoon spots are limited — lock yours in early.",
   },
   {
     image: "/images/tncc-girls.jpg",
@@ -97,8 +98,8 @@ const JOIN_INFO = [
   },
   {
     icon: "💰",
-    title: "Affordable Membership",
-    body: "Competitive fees with concessions and junior discounts available.",
+    title: "Clear, Upfront Fees",
+    body: "Juniors from $175, seniors from $230 for the season — every cost listed, no surprises.",
   },
   {
     icon: "🎒",
@@ -280,6 +281,8 @@ export default function Home() {
             </Link>
           </div>
         </section>
+
+        <Fees />
 
         {/* News */}
         <section id="news" className="bg-white py-20 sm:py-24">

@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchor targets so the fixed 68px navbar never covers a heading. */
+    scroll-padding-top: 68px;
+  }
+
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: 68px;
+  }
+}
+
+@layer components {
+  .container-tncc {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .section-label {
+    @apply mb-3 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-teal;
+  }
+
+  .section-title {
+    @apply font-display text-4xl leading-none tracking-wide sm:text-5xl lg:text-[3.5rem];
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.12em] transition-all duration-200;
+  }
+
+  .btn-gold {
+    @apply btn bg-gold text-navy hover:-translate-y-0.5 hover:bg-[#ffd83d] hover:shadow-lg;
+  }
+
+  .btn-navy {
+    @apply btn bg-navy text-white hover:-translate-y-0.5 hover:bg-clubblue hover:shadow-lg;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-white/80 text-white hover:-translate-y-0.5 hover:bg-white hover:text-navy;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

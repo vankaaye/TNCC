@@ -76,6 +76,7 @@ Optional, if you want the form ID configurable per environment:
 
 | Variable | Example | Notes |
 | --- | --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | `https://tarneitnorthcc.com.au` | Base URL for Open Graph / Twitter card images. Defaults to `https://tncc.vercel.app`. Set this when moving to a custom domain, otherwise social previews keep pointing at the Vercel URL. |
 | `NEXT_PUBLIC_FORMSPREE_ID` | `xzzabcde` | Then set the form action to `` `https://formspree.io/f/${process.env.NEXT_PUBLIC_FORMSPREE_ID}` ``. Must be `NEXT_PUBLIC_` prefixed to be readable in the browser. |
 
 Add it in Vercel under **Project → Settings → Environment Variables**, and locally in `.env.local`.
@@ -99,4 +100,5 @@ Or connect the GitHub repo at [vercel.com/new](https://vercel.com/new) — Verce
 - [ ] Point "Register Now" at the PlayHQ registration URLs (currently scrolls to the interest form)
 - [ ] Update phone, email, and social links in `components/Footer.tsx`
 - [ ] Confirm the stats in `components/Hero.tsx` (members / teams / premierships / years)
-- [ ] Set the real domain in `metadataBase` in `app/layout.tsx`
+- [x] Deployed at https://tncc.vercel.app
+- [ ] Set `NEXT_PUBLIC_SITE_URL` in Vercel if you move to a custom domain

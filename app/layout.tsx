@@ -15,8 +15,12 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+// Absolute URLs for OG/Twitter cards. Override with NEXT_PUBLIC_SITE_URL in
+// Vercel when the club moves to a custom domain — no code change needed.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tncc.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tarneitnorthcc.com.au"),
+  metadataBase: new URL(siteUrl),
   title: "Tarneit North Cricket Club | Melbourne's West",
   description:
     "Tarneit North Cricket Club — a welcoming, competitive cricket community in Tarneit, Victoria. Programs for all ages from Cricket Blast to Senior competition.",
@@ -32,7 +36,7 @@ export const metadata: Metadata = {
     title: "Tarneit North Cricket Club | Melbourne's West",
     description:
       "Tarneit North Cricket Club — a welcoming, competitive cricket community in Tarneit, Victoria. Programs for all ages from Cricket Blast to Senior competition.",
-    url: "https://tarneitnorthcc.com.au",
+    url: siteUrl,
     siteName: "Tarneit North Cricket Club",
     locale: "en_AU",
     type: "website",
